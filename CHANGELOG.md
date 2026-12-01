@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- graph op `check`: Layer configuration with namespaces creates syntactically valid queries.
+
 ## [0.62.0] - 2026-11-08
 
 ### Added

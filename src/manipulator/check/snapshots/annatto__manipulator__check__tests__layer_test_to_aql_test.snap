@@ -1,0 +1,37 @@
+---
+source: src/manipulator/check/tests.rs
+expression: "toml::to_string(&raw_check).unwrap()"
+---
+failed_only = false
+policy = "fail"
+overwrite = false
+
+[[tests]]
+query = "layer1"
+expected = [1, inf]
+description = "Layer `layer1` exists"
+
+[[tests]]
+query = "layer1!=/v1|v2|v3/"
+expected = 0
+description = "Check layer `layer1` for invalid values."
+
+[[tests]]
+query = "layer2"
+expected = [1, inf]
+description = "Layer `layer2` exists"
+
+[[tests]]
+query = "layer2!=/v1|v2|v3/"
+expected = 0
+description = "Check layer `layer2` for invalid values."
+
+[[tests]]
+query = "namespace:layer3"
+expected = [1, inf]
+description = "Layer `namespace::layer3` exists"
+
+[[tests]]
+query = "namespace:layer3!=/v1|v2|v3/"
+expected = 0
+description = "Check layer `namespace::layer3` for invalid values."
