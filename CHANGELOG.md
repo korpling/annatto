@@ -5,6 +5,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- import `exmaralda`: a speaker's abbrevation determines the meta annotation namespace, not the id.
+- export `exmaralda`: export metadata without namespace.
+
 ### Fixed
 
 - graph op `check`: Layer configuration with namespaces creates syntactically valid queries.
