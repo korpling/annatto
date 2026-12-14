@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - graph op `check`: Layer configuration with namespaces creates syntactically valid queries.
+- `Workflow` needs to implement `Default` so it can be instantiated by other
+  users of the library, e.g. Artemesia.
 
 ## [0.62.0] - 2026-11-08
 

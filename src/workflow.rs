@@ -54,7 +54,7 @@ pub enum StatusMessage {
 /// First , all importers are executed in parallel. Then their output are appended to create a single annotation graph.
 /// The manipulators are executed in their defined sequence and can change the annotation graph.
 /// Last, all exporters are called with the now read-only annotation graph in parallel.
-#[derive(Deserialize, Serialize)]
+#[derive(Deserialize, Serialize, Default)]
 #[serde(deny_unknown_fields)]
 pub struct Workflow {
     load: Option<LoadGraph>,
@@ -1108,7 +1108,7 @@ mod tests {
         path = "data/xlsx"
 
         [import.config]
-        
+
         [[import]]
         format = "conllu"
         path = "data/conllu"
