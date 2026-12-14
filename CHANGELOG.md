@@ -5,6 +5,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.63.0] - 2026-12-14
+
 ### Changed
 
 - import `exmaralda`: a speaker's abbrevation determines the meta annotation namespace, not the id.
