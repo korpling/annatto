@@ -5,10 +5,11 @@ authors = [
 ]
 description = "Converts linguistic data formats based on the graphANNIS data model as intermediate representation and can apply consistency tests."
 edition = "2024"
+homepage = "https://corpus-tools.org/annatto/"
 license = "Apache-2.0"
 name = "annatto"
 repository = "https://github.com/korpling/annatto/"
-version = "0.62.0"
+version = "0.63.0"
 
 [dependencies]
 ansi_term = "0.12"

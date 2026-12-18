@@ -428,7 +428,7 @@ fn test_layer_test_to_aql_test() {
         vec!["v1".to_string(), "v2".to_string(), "v3".to_string()],
     );
     layers.insert(
-        "layer3".to_string(),
+        "namespace::layer3".to_string(),
         vec!["v1".to_string(), "v2".to_string(), "v3".to_string()],
     );
     let aql_tests: Vec<AQLTest> = (&Test::LayerDefinitions {
@@ -438,6 +438,31 @@ fn test_layer_test_to_aql_test() {
     })
         .into();
     assert_eq!(aql_tests.len(), 6);
+    let test_vec = aql_tests
+        .into_iter()
+        .map(
+            |AQLTest {
+                 query,
+                 expected,
+                 description,
+                 ..
+             }| Test::Queries {
+                query,
+                expected,
+                description,
+                policy: None,
+            },
+        )
+        .collect_vec();
+    let raw_check = Check {
+        tests: test_vec,
+        report: None,
+        policy: FailurePolicy::default(),
+        failed_only: false,
+        save: None,
+        overwrite: false,
+    };
+    assert_snapshot!(toml::to_string(&raw_check).unwrap());
 }
 
 #[test]

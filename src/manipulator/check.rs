@@ -12,7 +12,7 @@ use graphannis::{AnnotationGraph, aql, errors::GraphAnnisError, graph::AnnoKey};
 use graphannis_core::{
     errors::GraphAnnisCoreError,
     graph::{ANNIS_NS, NODE_NAME_KEY, NODE_TYPE},
-    util::join_qname,
+    util::{join_qname, split_qname},
 };
 use itertools::Itertools;
 use serde::Serialize;
@@ -848,14 +848,19 @@ impl From<&Test> for Vec<AQLTest> {
                 let mut tests = Vec::new();
                 for (anno_qname, list_of_values) in layers {
                     let joint_values = list_of_values.join("|");
-                    let inner_query_frag = format!("{anno_qname}!=/{joint_values}/");
+                    let search_name = if let (Some(ns), name) = split_qname(anno_qname) {
+                        format!("{ns}:{name}")
+                    } else {
+                        anno_qname.to_string()
+                    };
+                    let inner_query_frag = format!("{search_name}!=/{joint_values}/");
                     let (value_query, exist_query) = if let Some(edge_spec) = target {
                         (
                             format!("node {edge_spec}[{inner_query_frag}] node"),
-                            format!("node {edge_spec}[{anno_qname}=/.*/] node"),
+                            format!("node {edge_spec}[{search_name}=/.*/] node"),
                         )
                     } else {
-                        (inner_query_frag, anno_qname.to_string())
+                        (inner_query_frag, search_name.to_string())
                     };
                     let existence_policy = if *optional {
                         Some(FailurePolicy::Warn)

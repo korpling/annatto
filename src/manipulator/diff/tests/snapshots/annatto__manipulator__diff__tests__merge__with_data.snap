@@ -6,8 +6,8 @@ expression: snapshot_string
 <?xml version="1.0" encoding="UTF-8"?>
 <graphml>
     <key id="k0" for="graph" attr.name="configuration" attr.type="string"/>
-    <key id="k1" for="node" attr.name="SPK0::abbreviation" attr.type="string"/>
-    <key id="k2" for="node" attr.name="SPK1::abbreviation" attr.type="string"/>
+    <key id="k1" for="node" attr.name="dipl::abbreviation" attr.type="string"/>
+    <key id="k2" for="node" attr.name="norm::abbreviation" attr.type="string"/>
     <key id="k3" for="node" attr.name="dipl::dipl" attr.type="string"/>
     <key id="k4" for="node" attr.name="annis::doc" attr.type="string"/>
     <key id="k5" for="node" attr.name="annis::layer" attr.type="string"/>
@@ -334,8 +334,6 @@ expression: snapshot_string
       <project-name/>
       <transcription-name/>
       <ud-meta-information>
-        <ud-information attribute-name="SPK0::abbreviation">dipl</ud-information>
-        <ud-information attribute-name="SPK1::abbreviation">norm</ud-information>
       </ud-meta-information>
       <comment/>
       <transcription-convention/>

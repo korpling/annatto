@@ -52,3 +52,8 @@ Example:
 tier_order = ["norm::norm", "dipl::dipl", "annotator"]
 ```
 
+###  meta_with_namespace
+
+Setting this attribute to `false` (default) will drop the namespace and the `::` delimiter for meta annotations.
+This may lead to duplicate entries in cases when two annotations are only distinguished by their namespace.
+

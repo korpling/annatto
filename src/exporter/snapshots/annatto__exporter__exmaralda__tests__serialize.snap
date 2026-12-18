@@ -5,3 +5,4 @@ expression: serialization.unwrap()
 copy_media = false
 doc_anno = "annis::doc"
 tier_order = []
+meta_with_namespace = false

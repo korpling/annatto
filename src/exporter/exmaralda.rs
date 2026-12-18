@@ -85,6 +85,10 @@ pub struct ExportExmaralda {
     /// ```
     #[serde(default, with = "crate::estarde::anno_key::in_sequence")]
     tier_order: Vec<AnnoKey>,
+    /// Setting this attribute to `false` (default) will drop the namespace and the `::` delimiter for meta annotations.
+    /// This may lead to duplicate entries in cases when two annotations are only distinguished by their namespace.
+    #[serde(default)]
+    meta_with_namespace: bool,
 }
 
 impl Default for ExportExmaralda {
@@ -93,6 +97,7 @@ impl Default for ExportExmaralda {
             copy_media: Default::default(),
             doc_anno: default_doc_key(),
             tier_order: Default::default(),
+            meta_with_namespace: Default::default(),
         }
     }
 }
@@ -231,8 +236,15 @@ impl Exporter for ExportExmaralda {
                 .create_element("ud-meta-information")
                 .write_inner_content(|writer| {
                     for anno in node_annos.get_annotations_for_item(doc_node_id)? {
-                        if anno.key.ns != ANNIS_NS && !all_speaker_names.contains(&anno.key.ns) {
-                            let attr_name = join_qname(&anno.key.ns, &anno.key.name);
+                        if anno.key.ns != ANNIS_NS
+                            && !all_speaker_names.contains(&anno.key.ns)
+                            && !SPEAKER_ANNO_NAMES.contains(&anno.key.name.as_str())
+                        {
+                            let attr_name = if !self.meta_with_namespace {
+                                anno.key.name.to_string()
+                            } else {
+                                join_qname(&anno.key.ns, &anno.key.name)
+                            };
                             writer
                                 .create_element("ud-information")
                                 .with_attribute(("attribute-name", attr_name.as_str()))
@@ -848,6 +860,7 @@ mod tests {
                     name: "norm".into(),
                 },
             ],
+            meta_with_namespace: false,
         };
         let serialization = toml::to_string(&module);
         assert!(

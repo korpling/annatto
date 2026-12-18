@@ -220,12 +220,15 @@ impl ImportEXMARaLDA {
                                 }
 
                                 // speaker table data as document meta annotation
-                                update.node_label(
-                                    doc_node_name.to_string(),
-                                    speaker_id.to_string(),
-                                    str_tag_name,
-                                    char_buf.to_string(),
-                                )?;
+                                // as abbreviation always comes first, this will collect all metadata
+                                if let Some(speaker_name) = speaker_map.get(&speaker_id) {
+                                    update.node_label(
+                                        doc_node_name.to_string(),
+                                        speaker_name.to_string(),
+                                        str_tag_name,
+                                        char_buf.to_string(),
+                                    )?;
+                                }
                             }
                         }
                         "common-timeline" => {
@@ -530,8 +533,10 @@ impl ImportEXMARaLDA {
                                 .get("attribute-name")
                             {
                                 let ns = if let Some(parent) = parent_map.get("speaker") {
-                                    if let Some(speaker_id) = parent.get("id") {
-                                        speaker_id.as_str()
+                                    if let Some(speaker_id) = parent.get("id")
+                                        && let Some(speaker_name) = speaker_map.get(speaker_id)
+                                    {
+                                        speaker_name.as_str()
                                     } else {
                                         ""
                                     }

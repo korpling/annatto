@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated to graphANNIS 4.3.0
 
+## [0.63.0] - 2026-12-14
+
+### Changed
+
+- import `exmaralda`: a speaker's abbrevation determines the meta annotation namespace, not the id.
+- export `exmaralda`: export metadata without namespace.
+
+### Fixed
+
+- graph op `check`: Layer configuration with namespaces creates syntactically valid queries.
+- `Workflow` needs to implement `Default` so it can be instantiated by other
+  users of the library, e.g. Artemesia.
+
 ## [0.62.0] - 2026-11-08
 
 ### Added
